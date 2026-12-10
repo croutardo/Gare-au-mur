@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rénovation de gares de remontées mécaniques · Travaux sur corde et peinture airless</title>
-<meta name="description" content="Rénovation et mise en peinture des gares de télésièges et télécabines, sur cordes et à l'airless, dans les Alpes et les Pyrénées.">
+<title>Gare au mur · Rénovation de gares de remontées mécaniques</title>
+<meta name="description" content="Gare au mur : rénovation et mise en peinture des gares de télésièges et télécabines, sur cordes et à l'airless, dans les Alpes et les Pyrénées.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -15,13 +15,22 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif}
 <style>
 .toggle{padding:10px 20px;min-height:44px;border-radius:4px;font-size:15px;font-weight:600;cursor:pointer;background:transparent;color:#F4F3EF;border:1px solid #6B7176;font-family:Inter,sans-serif}
 .toggle.on{background:#F4F3EF;color:#1B1E21;border-color:#F4F3EF}
-.pal{display:flex;gap:14px;align-items:center;padding:12px 16px;min-height:56px;border-radius:6px;cursor:pointer;font-family:Inter,sans-serif;color:#1B1E21;background:#FFFFFF;border:2px solid #DADDE0}
-.pal.on{background:#F4F3EF;border-color:#C8102E}
-.swatches{display:flex;gap:4px}
-.swatch{width:22px;height:22px;border-radius:3px;border:1px solid #C9CCCF}
-.pal-text{display:flex;flex-direction:column;gap:2px;text-align:left}
-.pal-name{font-weight:600;font-size:16px}
-.pal-ral{font-size:14px;color:#5A6066}
+.card{display:flex;border-radius:6px;cursor:pointer;font-family:Inter,sans-serif;color:#1B1E21;text-align:left;background:#FFFFFF;border:2px solid #DADDE0}
+.card.on{background:#F4F3EF;border-color:#C8102E}
+.card.model{flex-direction:column;gap:4px;padding:12px 14px;min-height:56px}
+.card.preset{gap:12px;align-items:center;padding:10px 14px;min-height:48px}
+.card-title{font-weight:600;font-size:15px}
+.card.preset .card-title{font-size:14px}
+.card-desc{font-size:13px;color:#5A6066;line-height:1.35}
+.mini-swatches{display:flex;gap:3px}
+.mini-swatch{width:18px;height:18px;border-radius:3px;border:1px solid #C9CCCF}
+.part{display:flex;flex-direction:column;gap:8px}
+.part-head{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline}
+.part-label{font-weight:600;font-size:16px}
+.part-current{font-size:14px;color:#5A6066}
+.swatch-list{display:flex;flex-wrap:wrap;gap:5px}
+.swatch{width:30px;height:30px;padding:0;border-radius:4px;cursor:pointer;border:1px solid #B9BEC2}
+.swatch.on{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #C8102E}
 @media (max-width:600px){h1{font-size:36px!important}h2{font-size:30px!important}}
 </style>
 </head>
@@ -30,11 +39,12 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif}
 
 <header style="background: #1B1E21; color: #F4F3EF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.5px">[NOM DE L'ENTREPRISE]</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.5px">Gare au mur</div>
 <nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
 <a href="#offre" style="color: #F4F3EF; text-decoration: none">L'offre</a>
 <a href="#couleurs" style="color: #F4F3EF; text-decoration: none">Mises en couleur</a>
 <a href="#realisations" style="color: #F4F3EF; text-decoration: none">Réalisations</a>
+<a href="#histoire" style="color: #F4F3EF; text-decoration: none">Notre histoire</a>
 <a href="#methode" style="color: #F4F3EF; text-decoration: none">Méthode</a>
 <a href="#zones" style="color: #F4F3EF; text-decoration: none">Zones</a>
 <a href="#contact" style="color: #FFFFFF; background: #C8102E; padding: 10px 18px; border-radius: 4px; text-decoration: none; font-weight: 600">Demander un devis</a>
@@ -127,33 +137,95 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif}
 </section>
 
 <section id="couleurs" style="background: #FFFFFF; padding: 80px 32px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
 <h2 style="margin: 0; font-size: 38px; line-height: 1.15">Choisissez la mise en couleur de vos gares</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5056">Chaque station a son identité. Nous proposons une simulation couleur avant chantier, aux teintes RAL de votre charte, pour valider le rendu avec vos équipes.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5056">Chaque station a son identité. Choisissez le modèle le plus proche de votre gare, partez d'une ambiance, puis réglez chaque pièce une à une. Avant chantier, nous validons le rendu avec vos équipes, aux teintes RAL de votre charte.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div id="palettes" style="display: flex; flex-direction: column; gap: 10px"></div>
+<p style="margin: 0; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: #8E0B20">1. Modèle de gare</p>
+<div id="models" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px">
+<!-- modèles : rendus par le script -->
 </div>
 </div>
-<div style="flex: 1 1 520px; min-width: 0; background: #E9EDF0; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<svg viewBox="140 90 560 260" style="width: 100%; height: auto; display: block" role="img" id="pal-svg" aria-label="Simulation de mise en couleur">
-<defs><clipPath id="capot2"><rect x="150" y="110" width="530" height="110" rx="46"></rect></clipPath></defs>
-<rect x="250" y="220" width="54" height="104" data-p-fill="pillar"></rect>
-<rect x="540" y="220" width="54" height="104" data-p-fill="pillar"></rect>
-<path d="M190 214 L660 214 L640 238 L210 238 Z" data-p-fill="band"></path>
-<g clip-path="url(#capot2)">
-<rect x="150" y="110" width="530" height="110" data-p-fill="band"></rect>
-<rect x="150" y="110" width="530" height="52" data-p-fill="top"></rect>
-<rect x="150" y="160" width="530" height="7" data-p-fill="stripe"></rect>
-<line x1="150" y1="128" x2="680" y2="128" stroke="#000000" stroke-opacity="0.08" stroke-width="2"></line>
-<line x1="150" y1="145" x2="680" y2="145" stroke="#000000" stroke-opacity="0.08" stroke-width="2"></line>
-<line x1="150" y1="184" x2="680" y2="184" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></line>
-<line x1="150" y1="201" x2="680" y2="201" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></line>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: #8E0B20">2. Ambiance de départ</p>
+<div id="presets" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px">
+<!-- ambiances : rendues par le script -->
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: #8E0B20">3. Couleur pièce par pièce</p>
+<div id="parts" style="display: flex; flex-direction: column; gap: 16px"></div>
+</div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; position: sticky; top: 24px; background: #E9EDF0; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<svg viewBox="0 0 600 320" style="width: 100%; height: auto; display: block; border-radius: 4px" role="img" id="pal-svg" aria-label="Simulation de mise en couleur">
+<defs><clipPath id="coque-capsule"><rect x="60" y="80" width="480" height="110" rx="46"></rect></clipPath><clipPath id="tete-compacte"><rect x="205" y="86" width="190" height="74" rx="28"></rect></clipPath></defs>
+<rect x="0" y="0" width="600" height="320" fill="#DDE6EC"></rect>
+<path d="M0 200 L90 130 L180 180 L290 100 L390 170 L490 115 L600 190 L600 320 L0 320 Z" fill="#BFCDC2"></path>
+<rect x="0" y="290" width="600" height="30" fill="#B8B2A4"></rect>
+<g data-model="0">
+<line x1="0" y1="150" x2="70" y2="150" stroke="#3B3F43" stroke-width="2"></line>
+<line x1="530" y1="150" x2="600" y2="150" stroke="#3B3F43" stroke-width="2"></line>
+<rect x="160" y="190" width="50" height="100" data-col-fill="pillar"></rect>
+<rect x="390" y="190" width="50" height="100" data-col-fill="pillar"></rect>
+<path d="M100 184 L500 184 L480 208 L120 208 Z" data-col-fill="band"></path>
+<g clip-path="url(#coque-capsule)">
+<rect x="60" y="80" width="480" height="110" data-col-fill="band"></rect>
+<rect x="60" y="80" width="480" height="52" data-col-fill="top"></rect>
+<rect x="60" y="130" width="480" height="7" data-col-fill="stripe"></rect>
+<line x1="60" y1="98" x2="540" y2="98" stroke="#000000" stroke-opacity="0.08" stroke-width="2"></line>
+<line x1="60" y1="115" x2="540" y2="115" stroke="#000000" stroke-opacity="0.08" stroke-width="2"></line>
+<line x1="60" y1="154" x2="540" y2="154" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></line>
+<line x1="60" y1="171" x2="540" y2="171" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></line>
 </g>
-<path d="M152 214 L140 220" data-p-stroke="trumpet" stroke-width="7" fill="none"></path><path d="M152 192 L140 196" data-p-stroke="trumpet" stroke-width="7" fill="none"></path>
-<rect x="140" y="324" width="560" height="26" fill="#B8B2A4"></rect>
+<path d="M62 182 C30 182 15 192 0 196" data-col-stroke="trumpet" stroke-width="7" fill="none"></path>
+<path d="M62 160 C32 160 15 168 0 170" data-col-stroke="trumpet" stroke-width="7" fill="none"></path>
+<path d="M538 182 C570 182 585 192 600 196" data-col-stroke="trumpet" stroke-width="7" fill="none"></path>
+<path d="M538 160 C568 160 585 168 600 170" data-col-stroke="trumpet" stroke-width="7" fill="none"></path>
+</g>
+<g data-model="1" style="display:none">
+<line x1="0" y1="168" x2="172" y2="168" stroke="#3B3F43" stroke-width="2"></line>
+<line x1="428" y1="168" x2="600" y2="168" stroke="#3B3F43" stroke-width="2"></line>
+<rect x="250" y="266" width="100" height="24" data-col-fill="pillar"></rect>
+<path d="M270 266 L326 266 L334 150 L296 150 Z" data-col-fill="band"></path>
+<ellipse cx="300" cy="168" rx="130" ry="13" data-col-fill="band"></ellipse>
+<ellipse cx="300" cy="168" rx="130" ry="13" fill="none" data-col-stroke="stripe" stroke-width="4"></ellipse>
+<g clip-path="url(#tete-compacte)">
+<rect x="205" y="86" width="190" height="74" data-col-fill="band"></rect>
+<rect x="205" y="86" width="190" height="38" data-col-fill="top"></rect>
+<rect x="205" y="122" width="190" height="6" data-col-fill="stripe"></rect>
+</g>
+<path d="M172 178 C130 178 100 186 40 188" data-col-stroke="trumpet" stroke-width="6" fill="none"></path>
+<path d="M428 178 C470 178 500 186 560 188" data-col-stroke="trumpet" stroke-width="6" fill="none"></path>
+</g>
+<g data-model="2" style="display:none">
+<line x1="0" y1="146" x2="135" y2="146" stroke="#3B3F43" stroke-width="2"></line>
+<line x1="465" y1="146" x2="600" y2="146" stroke="#3B3F43" stroke-width="2"></line>
+<rect x="215" y="268" width="50" height="22" data-col-fill="pillar"></rect>
+<rect x="335" y="268" width="50" height="22" data-col-fill="pillar"></rect>
+<path d="M240 140 L360 262 M360 140 L240 262" data-col-stroke="band" stroke-width="6" fill="none"></path>
+<rect x="230" y="118" width="20" height="150" data-col-fill="band"></rect>
+<rect x="350" y="118" width="20" height="150" data-col-fill="band"></rect>
+<rect x="140" y="106" width="320" height="16" data-col-fill="band"></rect>
+<path d="M150 66 L450 66 L476 100 L124 100 Z" data-col-fill="top"></path>
+<rect x="124" y="100" width="352" height="6" data-col-fill="stripe"></rect>
+<ellipse cx="300" cy="146" rx="165" ry="20" fill="none" stroke="#5A6066" stroke-width="10"></ellipse>
+<path d="M140 146 L460 146 M300 126 L300 166" stroke="#6F757A" stroke-width="4" fill="none"></path>
+<ellipse cx="300" cy="146" rx="22" ry="6" fill="#3B3F43"></ellipse>
+<path d="M135 160 C100 164 70 176 30 180" data-col-stroke="trumpet" stroke-width="6" fill="none"></path>
+<path d="M465 160 C500 164 530 176 570 180" data-col-stroke="trumpet" stroke-width="6" fill="none"></path>
+<path d="M40 214 L200 214 M400 214 L560 214 M60 214 L60 242 M130 214 L130 242 M200 214 L200 242 M400 214 L400 242 M470 214 L470 242 M540 214 L540 242" data-col-stroke="trumpet" stroke-width="4" fill="none"></path>
+</g>
 </svg>
+<p style="margin: 0; font-weight: 600; font-size: 16px"><span id="model-name"></span></p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A5056"><span id="summary"></span></p>
 <p style="margin: 0; font-size: 14px; color: #4A5056">Teintes indicatives. Les références exactes sont validées sur nuancier avec l'exploitant.</p>
+<p style="margin: 0; font-size: 14px; color: #4A5056">Envie d'aller plus loin ? Motif, fresque ou création sur mesure : <a href="#contact">parlons-en</a>.</p>
+</div>
 </div>
 </div>
 </section>
@@ -191,7 +263,26 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif}
 </div>
 </section>
 
-<section id="methode" style="padding: 80px 32px; background: #FFFFFF">
+<section id="histoire" style="background: #FFFFFF; padding: 80px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #C8102E; font-weight: 600">Notre histoire</p>
+<h2 style="margin: 0; font-size: 38px; line-height: 1.15">Un peintre au bout d'une corde, et des gares qui méritaient mieux</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #4A5056">Tout a commencé en hauteur. Cordiste, j'ai passé des saisons suspendu au-dessus du vide, en montagne, sur des ouvrages que personne ne regarde vraiment. Et parmi eux, il y en a un que tout le monde voit sans le voir : la gare du télésiège, au pied des pistes.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #4A5056">Peintre et artiste, je n'ai jamais pu les regarder comme de simples machines. Sous les capots ternis par trente hivers, les coulures de rouille et les massifs noircis, il y a des volumes superbes, des courbes de carrosserie posées dans les plus beaux paysages des Alpes et des Pyrénées.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #4A5056">Le jour où j'ai vu une gare fatiguée redevenir, en deux semaines de cordes et d'airless, la fierté de toute une station, j'ai su ce que je voulais faire. Gare au mur est née de là : traiter chaque gare comme un chantier technique exigeant, et comme une œuvre à part entière.</p>
+<p style="margin: 0; font-size: 16px; font-weight: 600">[PRÉNOM NOM], fondateur de Gare au mur</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: #1B1E21; color: #F4F3EF; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 24px">Pourquoi « Gare au mur » ?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C9CCCF"><strong style="color: #FFFFFF">Gare</strong>, pour vos remontées mécaniques.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C9CCCF"><strong style="color: #FFFFFF">Mur</strong>, pour la paroi où l'on travaille sur cordes, et pour la peinture murale.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C9CCCF">Et à l'oreille, un avertissement amical : <strong style="color: #E8A0AA">gare au mur</strong>, votre gare ne va plus passer inaperçue.</p>
+</div>
+</div>
+</section>
+
+<section id="methode" style="padding: 80px 32px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
 <h2 style="margin: 0; font-size: 38px; line-height: 1.15">Notre méthode, en 5 étapes</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
@@ -240,71 +331,151 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif}
 </section>
 
 <footer style="background: #1B1E21; color: #A9AEB2; padding: 28px 32px; font-size: 14px">
-<div style="max-width: 1200px; margin: 0 auto">[NOM DE L'ENTREPRISE] · Travaux sur corde et peinture industrielle en montagne · Mentions légales</div>
+<div style="max-width: 1200px; margin: 0 auto">Gare au mur · Travaux sur corde et peinture industrielle en montagne · Mentions légales</div>
 </footer>
 </div>
 <script>
 (function () {
-  var PALS = [
-    { name: 'Anthracite et rouge', ral: 'RAL 7016 · RAL 9016 · RAL 3020', top: '#2B2F33', band: '#1E2124', stripe: '#F2F2EE', trumpet: '#C8102E', pillar: '#D9D9D4' },
-    { name: 'Blanc glacier et bleu nuit', ral: 'RAL 9016 · RAL 5011 · RAL 5024', top: '#F4F6F7', band: '#1F3A5F', stripe: '#5B8DB8', trumpet: '#1F3A5F', pillar: '#CFD3D6' },
-    { name: 'Vert forêt et mélèze', ral: 'RAL 6009 · RAL 1011 · RAL 7044', top: '#2F4A3A', band: '#22362A', stripe: '#C9A46A', trumpet: '#C9A46A', pillar: '#D6D2C8' },
-    { name: 'Gris acier et orange balise', ral: 'RAL 7015 · RAL 2008 · RAL 7035', top: '#3A3F44', band: '#30353A', stripe: '#F07D1A', trumpet: '#F07D1A', pillar: '#D9D9D4' }
-  ];
+  var RAL = [
+      { code: '9016', name: 'Blanc signalisation', hex: '#F1F0EA' },
+      { code: '9010', name: 'Blanc pur', hex: '#EFEADB' },
+      { code: '7035', name: 'Gris clair', hex: '#CBD0CC' },
+      { code: '9006', name: 'Aluminium blanc', hex: '#A1A1A0' },
+      { code: '7015', name: 'Gris ardoise', hex: '#51565C' },
+      { code: '7016', name: 'Gris anthracite', hex: '#383E42' },
+      { code: '9005', name: 'Noir foncé', hex: '#16171A' },
+      { code: '3020', name: 'Rouge signalisation', hex: '#C1121C' },
+      { code: '2008', name: 'Orange rouge clair', hex: '#F06A23' },
+      { code: '1023', name: 'Jaune signalisation', hex: '#F2B400' },
+      { code: '1011', name: 'Beige brun', hex: '#AF8A54' },
+      { code: '6009', name: 'Vert sapin', hex: '#2C3A2F' },
+      { code: '5011', name: 'Bleu acier', hex: '#1F2E40' },
+      { code: '5024', name: 'Bleu pastel', hex: '#5D9BC0' }
+    ];
+  var MODELS = [
+      { name: 'TSD carénée', desc: 'Gare « capsule » à grande carène (Omega, Satellit, UNI)' },
+      { name: 'TSF compacte', desc: 'Mât unique et tête compacte (Colibri, Unifix)' },
+      { name: 'TSF à poulie apparente', desc: 'Charpente, auvent et grande poulie (Alpha, Delta)' }
+    ];
+  var PRESETS = [
+      { name: 'Anthracite et rouge', top: '7016', band: '9005', stripe: '9016', trumpet: '3020' },
+      { name: 'Blanc glacier et bleu nuit', top: '9016', band: '5011', stripe: '5024', trumpet: '5011' },
+      { name: 'Vert forêt et mélèze', top: '6009', band: '7016', stripe: '1011', trumpet: '1011' },
+      { name: 'Gris acier et orange balise', top: '7015', band: '7016', stripe: '2008', trumpet: '2008' }
+    ];
+  var PARTS = [
+      { key: 'top', label: 'Partie supérieure' },
+      { key: 'band', label: 'Partie inférieure' },
+      { key: 'stripe', label: 'Liseré' },
+      { key: 'trumpet', label: 'Trompettes et guides' }
+    ];
+  var PILLAR = '#D9D9D4';
   var BEFORE = { top: '#E2DDD0', band: '#7A6A5A', stripe: '#CFC8B8', trumpet: '#8A8F93', pillar: '#A9A498' };
-  var state = { mode: 'apres', pal: 0 };
-  var list = document.getElementById('palettes');
+  var byCode = {};
+  RAL.forEach(function (r) { byCode[r.code] = r; });
+  var state = { mode: 'apres', model: 0, preset: 0, top: '7016', band: '9005', stripe: '9016', trumpet: '3020' };
 
-  PALS.forEach(function (p, i) {
-    var b = document.createElement('button');
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  var modelsBox = document.getElementById('models');
+  MODELS.forEach(function (m, i) {
+    var b = el('button', 'card model');
     b.type = 'button';
-    b.className = 'pal';
-    var sw = document.createElement('span');
-    sw.className = 'swatches';
-    [p.top, p.stripe, p.trumpet].forEach(function (col) {
-      var s = document.createElement('span');
-      s.className = 'swatch';
-      s.style.background = col;
-      sw.appendChild(s);
+    b.appendChild(el('span', 'card-title', m.name));
+    b.appendChild(el('span', 'card-desc', m.desc));
+    b.addEventListener('click', function () { state.model = i; render(); });
+    modelsBox.appendChild(b);
+  });
+
+  var presetsBox = document.getElementById('presets');
+  PRESETS.forEach(function (p, i) {
+    var b = el('button', 'card preset');
+    b.type = 'button';
+    var sw = el('span', 'mini-swatches');
+    [p.top, p.band, p.stripe, p.trumpet].forEach(function (code) {
+      var x = el('span', 'mini-swatch');
+      x.style.background = byCode[code].hex;
+      sw.appendChild(x);
     });
-    var txt = document.createElement('span');
-    txt.className = 'pal-text';
-    var n = document.createElement('span'); n.className = 'pal-name'; n.textContent = p.name;
-    var r = document.createElement('span'); r.className = 'pal-ral'; r.textContent = p.ral;
-    txt.appendChild(n); txt.appendChild(r);
-    b.appendChild(sw); b.appendChild(txt);
-    b.addEventListener('click', function () { state.pal = i; state.mode = 'apres'; render(); });
-    list.appendChild(b);
+    b.appendChild(sw);
+    b.appendChild(el('span', 'card-title', p.name));
+    b.addEventListener('click', function () {
+      state.preset = i; state.top = p.top; state.band = p.band; state.stripe = p.stripe; state.trumpet = p.trumpet; state.mode = 'apres';
+      render();
+    });
+    presetsBox.appendChild(b);
+  });
+
+  var partsBox = document.getElementById('parts');
+  var partCurrent = {};
+  PARTS.forEach(function (part) {
+    var row = el('div', 'part');
+    var head = el('div', 'part-head');
+    head.appendChild(el('span', 'part-label', part.label));
+    partCurrent[part.key] = el('span', 'part-current');
+    head.appendChild(partCurrent[part.key]);
+    row.appendChild(head);
+    var list = el('div', 'swatch-list');
+    RAL.forEach(function (r) {
+      var b = el('button', 'swatch');
+      b.type = 'button';
+      b.title = 'RAL ' + r.code + ' ' + r.name;
+      b.setAttribute('aria-label', b.title);
+      b.dataset.part = part.key;
+      b.dataset.code = r.code;
+      b.style.background = r.hex;
+      b.addEventListener('click', function () { state[part.key] = r.code; state.preset = -1; state.mode = 'apres'; render(); });
+      list.appendChild(b);
+    });
+    row.appendChild(list);
+    partsBox.appendChild(row);
   });
 
   document.getElementById('btn-avant').addEventListener('click', function () { state.mode = 'avant'; render(); });
   document.getElementById('btn-apres').addEventListener('click', function () { state.mode = 'apres'; render(); });
 
-  function paint(attr, colors) {
-    document.querySelectorAll('[data-' + attr + '-fill]').forEach(function (el) {
-      el.setAttribute('fill', colors[el.getAttribute('data-' + attr + '-fill')]);
-    });
-    document.querySelectorAll('[data-' + attr + '-stroke]').forEach(function (el) {
-      el.setAttribute('stroke', colors[el.getAttribute('data-' + attr + '-stroke')]);
+  function paint(prefix, colors) {
+    ['fill', 'stroke'].forEach(function (attr) {
+      document.querySelectorAll('[data-' + prefix + '-' + attr + ']').forEach(function (e) {
+        e.setAttribute(attr, colors[e.getAttribute('data-' + prefix + '-' + attr)]);
+      });
     });
   }
 
   function render() {
-    var pal = PALS[state.pal];
+    var col = { top: byCode[state.top].hex, band: byCode[state.band].hex, stripe: byCode[state.stripe].hex, trumpet: byCode[state.trumpet].hex, pillar: PILLAR };
     var avant = state.mode === 'avant';
-    paint('c', avant ? BEFORE : pal);
-    paint('p', pal);
+    paint('col', col);
+    paint('c', avant ? BEFORE : col);
     document.querySelectorAll('#hero-svg .before').forEach(function (g) { g.style.display = avant ? '' : 'none'; });
     document.getElementById('hero-svg').setAttribute('aria-label', "Illustration d'une gare de télésiège, " + (avant ? 'avant rénovation' : 'après rénovation'));
-    document.getElementById('pal-svg').setAttribute('aria-label', 'Simulation de mise en couleur : ' + pal.name);
-    document.getElementById('btn-avant').classList.toggle('on', avant);
-    document.getElementById('btn-apres').classList.toggle('on', !avant);
-    document.getElementById('btn-avant').setAttribute('aria-pressed', avant);
-    document.getElementById('btn-apres').setAttribute('aria-pressed', !avant);
-    list.querySelectorAll('.pal').forEach(function (b, i) {
-      b.classList.toggle('on', i === state.pal);
-      b.setAttribute('aria-pressed', i === state.pal);
+    ['btn-avant', 'btn-apres'].forEach(function (id, i) {
+      var sel = (i === 0) === avant;
+      document.getElementById(id).classList.toggle('on', sel);
+      document.getElementById(id).setAttribute('aria-pressed', sel);
     });
+    document.querySelectorAll('#pal-svg [data-model]').forEach(function (g) {
+      g.style.display = Number(g.getAttribute('data-model')) === state.model ? '' : 'none';
+    });
+    modelsBox.querySelectorAll('.card').forEach(function (b, i) { b.classList.toggle('on', i === state.model); b.setAttribute('aria-pressed', i === state.model); });
+    presetsBox.querySelectorAll('.card').forEach(function (b, i) { b.classList.toggle('on', i === state.preset); b.setAttribute('aria-pressed', i === state.preset); });
+    partsBox.querySelectorAll('.swatch').forEach(function (b) {
+      var sel = state[b.dataset.part] === b.dataset.code;
+      b.classList.toggle('on', sel);
+      b.setAttribute('aria-pressed', sel);
+    });
+    PARTS.forEach(function (part) {
+      partCurrent[part.key].textContent = 'RAL ' + state[part.key] + ' · ' + byCode[state[part.key]].name;
+    });
+    var summary = PARTS.map(function (part) { return part.label + ' RAL ' + state[part.key]; }).join(' · ');
+    document.getElementById('model-name').textContent = MODELS[state.model].name;
+    document.getElementById('summary').textContent = summary;
+    document.getElementById('pal-svg').setAttribute('aria-label', 'Simulation de mise en couleur : ' + MODELS[state.model].name + ', ' + summary);
   }
   render();
 })();
