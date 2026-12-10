@@ -9,6 +9,6 @@ Site statique, sans build : ouvrir `index.html` dans un navigateur, ou publier l
 
 ## À compléter avant mise en ligne
 
-Les champs entre crochets dans `index.html` : `[NOM DE L'ENTREPRISE]`, `[TÉLÉPHONE]`, `[E-MAIL]`, `[ADRESSE]`, `[CQP / IRATA]`, `[RC PRO / DÉCENNALE]`, `[NUMÉRO]` (SIRET).
+Les champs entre crochets dans `index.html` : `[NOM DE L'ENTREPRISE]`, `[CQP / IRATA]`, `[RC PRO / DÉCENNALE]`, `[NUMÉRO]` (SIRET).
 
 Le formulaire de contact n'envoie rien pour l'instant : il faudra le brancher (Formspree, Netlify Forms, ou un simple lien `mailto:`).
