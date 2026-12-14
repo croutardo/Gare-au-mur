@@ -30,6 +30,12 @@ if os.path.isdir(os.path.join(src_dir, "images")):
 s = s.replace('<a href="#contact" style="color: #FFFFFF; background: #C8102E;', '<a href="devis.html" style="color: #FFFFFF; background: #C8102E;')
 s = s.replace('<a href="#contact" style="background: #C8102E; color: #FFFFFF; padding: 14px 24px;', '<a href="devis.html" style="background: #C8102E; color: #FFFFFF; padding: 14px 24px;')
 
+# Gare d'artiste : retirée du site public (14/12, en travail dans la maquette privée)
+s = one(r'<a href="#artiste"[^>]*>[^<]*</a>\n', '', s)
+s = one(r'<section id="artiste".*?</section>\n*', '', s)
+s = one(r"  var artModelsBox = .*?(?=  function render\(\) \{)", '', s)
+s = one(r"    renderArt\(\);\n", '', s)
+
 # formulaire de contact de l'accueil : prépare un e-mail
 s = one(r'<form style="flex: 1 1 480px;', '<form id="contact-form" style="flex: 1 1 480px;', s)
 s = one(r'<button type="button" style="background: #C8102E; color: #FFFFFF; border: none; padding: 14px;',
@@ -57,7 +63,7 @@ head = re.sub(r'<meta name="description" content="[^"]*">',
               '<meta name="description" content="Demandez un devis gratuit pour la rénovation et la mise en peinture de vos gares de remontées mécaniques : diagnostic sur place, simulation couleur, devis détaillé poste par poste.">', head)
 head = re.sub(r'<meta name="claude:search" content="[^"]*">\n', "", head)
 header = re.search(r'(<header .*?</header>)', s, re.S).group(1)
-header = re.sub(r'href="#(offre|couleurs|artiste|histoire|methode|zones)"', r'href="index.html#\1"', header)
+header = re.sub(r'href="#(offre|couleurs|histoire|methode|zones)"', r'href="index.html#\1"', header)
 header = header.replace('<div style="font-family: \'Space Grotesk\', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.5px">Gare au mur</div>',
                         '<a href="index.html" style="font-family: \'Space Grotesk\', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.5px; color: #F4F3EF; text-decoration: none">Gare au mur</a>')
 header = header.replace('<a href="devis.html" style="color: #FFFFFF; background: #C8102E;', '<a href="#demande" style="color: #FFFFFF; background: #C8102E;')
