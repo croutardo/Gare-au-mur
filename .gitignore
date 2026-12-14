@@ -1,3 +1,6 @@
 .DS_Store
 node_modules/
 .env
+
+# Données de prospection : jamais dans ce dépôt public
+outils/carte/stations.json
