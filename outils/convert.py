@@ -259,6 +259,7 @@ html = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
 <meta name="claude:search" content="Landing page d'une entreprise de rénovation et de peinture de gares de remontées mécaniques sur cordes. On y voit une illustration avant et après, un simulateur pour choisir le modèle de gare et la couleur RAL de chaque pièce, des photos de chantiers, une histoire, la méthode, les zones d'intervention et un formulaire de contact. Style sombre et rouge, typographie Space Grotesk.">
 <meta name="description" content="Gare au mur : rénovation et mise en peinture des gares de télésièges et télécabines, sur cordes et à l'airless, dans les Alpes et les Pyrénées.">
