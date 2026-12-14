@@ -2,7 +2,8 @@
 
 Usage : python3 outils/dynamique.py public/index.html <dossier_sortie>
 
-Ne modifie pas public/ : écrit une copie dans <dossier_sortie> (index.html, devis.html, images/).
+Avec <dossier_sortie> = public, transforme public/index.html sur place (étape finale de la génération).
+Sinon écrit une copie (index.html, devis.html, images/).
 - En-tête : la gare se repeint au fil du défilement, un cordiste descend sur sa corde.
 - Comparateur avant/après à curseur en tête des réalisations (images/compare-*.jpg).
 - Apparitions en douceur au défilement, menu fixe transparent, typographie agrandie,
@@ -319,6 +320,13 @@ s = s.replace("</head>", OFFRE_CSS + "</head>", 1)
 s = s.replace("</body>", JS + "</body>", 1)
 open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(s)
 
+# photos du comparateur
+img_out = os.path.join(out_dir, "images")
+os.makedirs(img_out, exist_ok=True)
+for f in os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "apercu-images")):
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "apercu-images", f), img_out)
+if os.path.abspath(out_dir) == src_dir:
+    sys.exit(0)
 for f in ("devis.html", "robots.txt"):
     if os.path.exists(os.path.join(src_dir, f)):
         shutil.copy(os.path.join(src_dir, f), out_dir)

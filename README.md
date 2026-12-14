@@ -69,8 +69,10 @@ Pour une petite correction de texte, modifier directement `public/index.html` ou
 - Bloc contact : `[CQP / IRATA]`, `[RC PRO / DÉCENNALE]`, `[NUMÉRO]` (SIRET).
 - Nom de domaine : le jour où tu en prends un, le déclarer dans Settings → Pages → Custom domain.
 
-## Aperçu « site dynamique » (en test, pas publié)
+## Animations (étape finale, après make_site.py)
 
 ```
-python3 outils/dynamique.py public/index.html /tmp/apercu && cp outils/apercu-images/*.jpg /tmp/apercu/images/
+python3 outils/dynamique.py public/index.html public
 ```
+
+À relancer après chaque `make_site.py` : sinon le site perd les animations.
