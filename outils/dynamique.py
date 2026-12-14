@@ -43,7 +43,6 @@ section p{font-size:max(1em,17px)}
 #gm-hero{position:relative;padding-top:110px!important;padding-bottom:84px!important;min-height:100vh;box-sizing:border-box;display:flex;align-items:center}
 #gm-hero>div{width:100%}
 #gm-hero>div>div:last-child{flex:1.35 1 560px!important}
-#offre div[style*="grid-template-columns"]{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}
 .gm-sticky #gm-hero{position:sticky;top:0}
 #gm-hero-wrap:not(.gm-sticky) .gm-hint{display:none}
 .gm-progress{display:flex;align-items:center;gap:12px;font-size:14px;color:#C9CCCF}
@@ -205,7 +204,7 @@ JS = r"""<script>
   });
 
   // Apparitions au défilement
-  var targets = document.querySelectorAll('section:not(#gm-hero) h2, section:not(#gm-hero) h2 + p, #offre div[style*="padding: 28px"], #realisations figure, #methode li, #methode ol > *, #histoire p, #zones p, #contact form, .rv');
+  var targets = document.querySelectorAll('section:not(#gm-hero) h2, section:not(#gm-hero) h2 + p, #realisations figure, #methode li, #methode ol > *, #histoire p, #zones p, #contact form, .rv');
   targets.forEach(function (el, i) {
     el.classList.add('rv');
     var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
@@ -231,11 +230,18 @@ JS = r"""<script>
     targets.forEach(function (el) { io.observe(el); });
   }
 
+  // Offre : le point au milieu de l'écran s'allume
+  var ofItems = Array.prototype.slice.call(document.querySelectorAll('.gm-of-item'));
+  function onOffre() {
+    var mid = window.innerHeight * 0.55, best = null, bd = 1e9;
+    ofItems.forEach(function (li) { var r = li.getBoundingClientRect(); var d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = li; } });
+    ofItems.forEach(function (li) { li.classList.toggle('on', li === best && bd < window.innerHeight * 0.5); });
+  }
   var ticking = false;
-  function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; onHeader(); if (sticky || reduce) draw(heroProgress()); }); }
+  function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; onHeader(); onOffre(); if (sticky || reduce) draw(heroProgress()); }); }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-  onHeader(); draw(heroProgress());
+  onHeader(); onOffre(); draw(heroProgress());
 })();
 </script>
 """
@@ -251,6 +257,65 @@ s = one(r'(<p style="margin: 0; font-size: 13px; color: #A9AEB2">Illustration no
         lambda m: m.group(1) + '<p class="gm-hint" id="gm-hint" style="position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); margin: 0; z-index: 5; transition: opacity .4s"><b></b>Défilez pour repeindre</p>\n</section>\n</div>\n' + '', s)
 # comparateur en tête des réalisations
 s = one(r'(<section id="realisations".*?</div>\n)(<div style="display: grid;)', lambda m: m.group(1) + COMPARE + m.group(2), s)
+
+# Rubrique offre : panneau photo collant à gauche, 5 points avec icônes à droite, mis en avant au défilement
+ICONS = [
+    '<path d="M12 2v8"/><rect x="8" y="10" width="8" height="11" rx="4"/><path d="M12 14v3"/>',
+    '<path d="M3 8h10l3 3v3H9l-1 6H5l1-6H3z"/><path d="M18 9l3-2M18 12h3M18 15l3 2"/>',
+    '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+    '<path d="M3 20h18M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/>',
+    '<path d="M2 18h20M2 7h20M2 18L7 7l5 11 5-11 5 11"/>',
+]
+sec = re.search(r'<section id="offre".*?</section>', s, re.S).group(0)
+h2 = re.search(r'<h2[^>]*>(.*?)</h2>', sec, re.S).group(1)
+intro = re.search(r'</h2>\n<p[^>]*>(.*?)</p>', sec, re.S).group(1)
+items = re.findall(r'<h3[^>]*>(.*?)</h3>\n<p[^>]*>(.*?)</p>', sec, re.S)
+lis = "".join(
+    '<li class="gm-of-item rv"><span class="gm-of-ico"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></span>'
+    '<div><span class="gm-of-num">0%d</span><h3>%s</h3><p>%s</p></div></li>\n' % (ICONS[i % len(ICONS)], i + 1, t, d)
+    for i, (t, d) in enumerate(items))
+new_sec = """<section id="offre" class="gm-offre">
+<div class="gm-of-grid">
+<div class="gm-of-panel">
+<div class="gm-of-panel-in">
+<p class="gm-of-kicker">L'offre</p>
+<h2>%s</h2>
+<p>%s</p>
+<a href="devis.html" class="gm-of-cta">Demander un diagnostic gratuit</a>
+</div>
+</div>
+<ol class="gm-of-list">
+%s</ol>
+</div>
+</section>""" % (h2, intro, lis)
+s = s.replace(sec, new_sec, 1)
+OFFRE_CSS = """<style>
+.gm-offre{padding:96px 32px;background:#F4F3EF}
+.gm-of-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
+.gm-of-panel{position:sticky;top:96px;border-radius:18px;overflow:hidden;min-height:540px;display:flex;align-items:flex-end;color:#FFFFFF;
+  background:linear-gradient(180deg,rgba(18,20,22,.15) 0%,rgba(18,20,22,.55) 45%,rgba(18,20,22,.92) 100%),url(images/gare-noire-longue.jpg) center/cover}
+.gm-of-panel-in{padding:36px;display:flex;flex-direction:column;gap:16px}
+.gm-of-kicker{margin:0;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#E8A0AA;font-weight:600}
+.gm-of-panel h2{margin:0;color:#FFFFFF}
+.gm-of-panel p{margin:0;font-size:17px;line-height:1.6;color:#DADDE0}
+.gm-of-cta{align-self:flex-start;margin-top:6px;background:#C8102E;color:#FFFFFF!important;padding:14px 24px;text-decoration:none;font-weight:600}
+.gm-of-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.gm-of-item{display:flex;gap:24px;align-items:flex-start;padding:30px 0;border-top:1px solid #DADDE0;position:relative}
+.gm-of-item:last-child{border-bottom:1px solid #DADDE0}
+.gm-of-item::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:#C8102E;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.gm-of-item.on::before{transform:scaleX(1)}
+.gm-of-ico{flex:none;width:64px;height:64px;border-radius:50%;background:#1B1E21;color:#F4F3EF;display:flex;align-items:center;justify-content:center;transition:background .4s,transform .4s}
+.gm-of-ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gm-of-item.on .gm-of-ico{background:#C8102E;transform:scale(1.08) rotate(-6deg)}
+.gm-of-num{display:block;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#A9AEB2;letter-spacing:1px;transition:color .4s}
+.gm-of-item.on .gm-of-num{color:#C8102E}
+.gm-of-item h3{margin:4px 0 8px;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.3px}
+.gm-of-item p{margin:0;font-size:17px;line-height:1.6;color:#4A5056;max-width:520px}
+@media (max-width:860px){.gm-of-grid{grid-template-columns:1fr;gap:32px}.gm-of-panel{position:relative;top:0;min-height:420px}.gm-offre{padding:64px 20px}.gm-of-ico{width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){.gm-of-item::before,.gm-of-ico{transition:none}}
+</style>
+"""
+s = s.replace("</head>", OFFRE_CSS + "</head>", 1)
 s = s.replace("</body>", JS + "</body>", 1)
 open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(s)
 
