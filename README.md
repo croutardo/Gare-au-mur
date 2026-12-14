@@ -68,3 +68,9 @@ Pour une petite correction de texte, modifier directement `public/index.html` ou
 - Coordonnées : le téléphone, l'e-mail et l'adresse sont **fictifs** pour l'instant.
 - Bloc contact : `[CQP / IRATA]`, `[RC PRO / DÉCENNALE]`, `[NUMÉRO]` (SIRET).
 - Nom de domaine : le jour où tu en prends un, le déclarer dans Settings → Pages → Custom domain.
+
+## Aperçu « site dynamique » (en test, pas publié)
+
+```
+python3 outils/dynamique.py public/index.html /tmp/apercu && cp outils/apercu-images/*.jpg /tmp/apercu/images/
+```
