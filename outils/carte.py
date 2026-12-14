@@ -18,8 +18,12 @@ src, dst = sys.argv[1], sys.argv[2]
 s = open(src, encoding="utf-8").read()
 
 # --- projection ---------------------------------------------------------------
-LON0, LAT0, LON1, LAT1 = -5.2, 51.3, 18.8, 36.6
-COS = math.cos(math.radians(46))
+BASE_LON, BASE_LAT = 5.921, 45.566  # Chambéry
+RADIUS_KM = 600  # rayon d'intervention affiché
+_m = RADIUS_KM + 45
+LAT0, LAT1 = BASE_LAT + _m / 111.0, BASE_LAT - _m / 111.0
+COS = math.cos(math.radians(BASE_LAT))
+LON0, LON1 = BASE_LON - _m / (111.0 * COS), BASE_LON + _m / (111.0 * COS)
 K = 760 / ((LON1 - LON0) * COS)
 W, H = 760, round((LAT0 - LAT1) * K)
 PX_PER_KM = K / 111.0
@@ -81,14 +85,22 @@ for g in topo["objects"]["countries"]["geometries"]:
 
 # --- stations -----------------------------------------------------------------
 pts = json.load(open(os.path.join(HERE, "stations.json")))
-BASE = proj(5.921, 45.566)  # Chambéry
-ORDER = ["Alpes du Nord", "Alpes du Sud", "Pyrénées", "Jura", "Vosges", "Massif Central", "Suisse", "Alpes italiennes", "Apennins et îles"]
+BASE = proj(BASE_LON, BASE_LAT)
+
+
+def km_from_base(lat, lon):
+    p1, p2 = math.radians(BASE_LAT), math.radians(lat)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon - BASE_LON) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(a))
+
+ORDER = ["Alpes du Nord", "Alpes du Sud", "Pyrénées", "Jura", "Vosges", "Massif Central", "Suisse", "Alpes italiennes", "Apennins"]
 groups = defaultdict(list)
 dots = []
 for name, lat, lon, reg, country, gares, score in pts:
     x, y = proj(lon, lat)
-    if not (0 <= x <= W and 0 <= y <= H):
+    if km_from_base(lat, lon) > RADIUS_KM:
         continue
+    reg = "Apennins" if reg == "Apennins et îles" else reg
     gi = ORDER.index(reg) if reg in ORDER else 0
     groups[gi].append((x, y, name, score))
     dist = math.hypot(x - BASE[0], y - BASE[1])
@@ -130,7 +142,7 @@ for gi in sorted(groups):
 rings = "".join(
     '<circle class="gm-ring" cx="%.1f" cy="%.1f" r="%.1f" style="animation-delay:%dms"></circle>'
     '<text class="gm-ring-t" x="%.1f" y="%.1f">%d km</text>' % (BASE[0], BASE[1], km * PX_PER_KM, i * 250, BASE[0], BASE[1] - km * PX_PER_KM - 5, km)
-    for i, km in enumerate((150, 350, 600)))
+    for i, km in enumerate((200, 400, RADIUS_KM)))
 
 svg = """<svg id="gm-map" viewBox="0 0 %d %d" role="img" aria-label="Carte des stations où nous pouvons intervenir : Alpes, Pyrénées, Jura, Vosges, Massif central, Suisse et Italie, depuis notre base de Chambéry">
 <rect width="%d" height="%d" fill="#15181B"></rect>
@@ -153,7 +165,7 @@ section = """<section id="zones" class="gm-zones-sec">
 <div class="gm-zt">
 <p class="gm-of-kicker">Zones d'intervention</p>
 <h2>Partout où il y a des remontées, des Pyrénées aux Dolomites</h2>
-<p>Une équipe mobile, basée à Chambéry, qui se déplace pour une gare comme pour un programme pluriannuel sur tout un domaine. France, Suisse et Italie : %d domaines skiables à portée de corde.</p>
+<p>Une équipe mobile, basée à Chambéry, qui se déplace pour une gare comme pour un programme pluriannuel sur tout un domaine. France, Suisse et Italie : %d domaines skiables à moins de 600 km de notre base.</p>
 <div class="gm-legend" role="group" aria-label="Massifs">%s</div>
 <div class="gm-tip" id="gm-tip" aria-live="polite"><b>Survolez un massif</b><span>pour voir ses stations.</span></div>
 </div>
