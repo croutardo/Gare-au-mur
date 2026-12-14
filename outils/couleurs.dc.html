@@ -1,0 +1,113 @@
+<section id="couleurs" style="background: #FFFFFF; padding: 80px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.15">Choisissez la mise en couleur de vos gares</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5056">Chaque station a son identité. Choisissez le modèle le plus proche de votre gare, partez d'une ambiance, puis réglez chaque pièce une à une. Avant chantier, nous validons le rendu avec vos équipes, aux teintes RAL de votre charte.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: #8E0B20">1. Modèle de gare</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px">
+<sc-for list="{{models}}" as="m" hint-placeholder-count="3">
+<button type="button" onClick="{{m.pick}}" style="{{m.style}}">
+<span style="font-weight: 600; font-size: 15px">{{m.name}}</span>
+<span style="font-size: 13px; color: #5A6066; line-height: 1.35">{{m.desc}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: #8E0B20">2. Ambiance de départ</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px">
+<sc-for list="{{presets}}" as="p" hint-placeholder-count="4">
+<button type="button" onClick="{{p.pick}}" style="{{p.style}}">
+<span style="display: flex; gap: 3px">
+<span style="width: 18px; height: 18px; border-radius: 3px; border: 1px solid #C9CCCF; background: {{p.c1}}"></span>
+<span style="width: 18px; height: 18px; border-radius: 3px; border: 1px solid #C9CCCF; background: {{p.c2}}"></span>
+<span style="width: 18px; height: 18px; border-radius: 3px; border: 1px solid #C9CCCF; background: {{p.c3}}"></span>
+<span style="width: 18px; height: 18px; border-radius: 3px; border: 1px solid #C9CCCF; background: {{p.c4}}"></span>
+</span>
+<span style="font-weight: 600; font-size: 14px; text-align: left">{{p.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: #8E0B20">3. Couleur pièce par pièce</p>
+<sc-for list="{{parts}}" as="part" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: baseline">
+<span style="font-weight: 600; font-size: 16px">{{part.label}}</span>
+<span style="font-size: 14px; color: #5A6066">{{part.current}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 5px">
+<sc-for list="{{part.swatches}}" as="s" hint-placeholder-count="14">
+<button type="button" onClick="{{s.pick}}" title="{{s.title}}" aria-label="{{s.title}}" style="{{s.style}}"></button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; position: sticky; top: 24px; background: #E9EDF0; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<svg viewBox="0 0 600 320" style="width: 100%; height: auto; display: block; border-radius: 4px" role="img" aria-label="{{previewLabel}}">
+<defs><clipPath id="coque-capsule"><rect x="60" y="80" width="480" height="110" rx="46"></rect></clipPath><clipPath id="tete-compacte"><rect x="205" y="86" width="190" height="74" rx="28"></rect></clipPath></defs>
+<rect x="0" y="0" width="600" height="320" fill="#DDE6EC"></rect>
+<path d="M0 200 L90 130 L180 180 L290 100 L390 170 L490 115 L600 190 L600 320 L0 320 Z" fill="#BFCDC2"></path>
+<rect x="0" y="290" width="600" height="30" fill="#B8B2A4"></rect>
+<sc-if value="{{isCapsule}}" hint-placeholder-val="{{ true }}">
+<line x1="0" y1="150" x2="70" y2="150" stroke="#3B3F43" stroke-width="2"></line>
+<rect x="160" y="190" width="50" height="100" fill="{{col.pillar}}"></rect>
+<rect x="390" y="190" width="50" height="100" fill="{{col.pillar}}"></rect>
+<path d="M100 184 L500 184 L480 208 L120 208 Z" fill="{{col.band}}"></path>
+<g clip-path="url(#coque-capsule)">
+<rect x="60" y="80" width="480" height="110" fill="{{col.band}}"></rect>
+<rect x="60" y="80" width="480" height="52" fill="{{col.top}}"></rect>
+<rect x="60" y="130" width="480" height="7" fill="{{col.stripe}}"></rect>
+<line x1="60" y1="98" x2="540" y2="98" stroke="#000000" stroke-opacity="0.08" stroke-width="2"></line>
+<line x1="60" y1="115" x2="540" y2="115" stroke="#000000" stroke-opacity="0.08" stroke-width="2"></line>
+<line x1="60" y1="154" x2="540" y2="154" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></line>
+<line x1="60" y1="171" x2="540" y2="171" stroke="#000000" stroke-opacity="0.12" stroke-width="2"></line>
+</g>
+<path d="M62 182 C30 182 15 192 0 196" stroke="{{col.trumpet}}" stroke-width="7" fill="none"></path>
+<path d="M62 160 C32 160 15 168 0 170" stroke="{{col.trumpet}}" stroke-width="7" fill="none"></path>
+</sc-if>
+<sc-if value="{{isCompacte}}" hint-placeholder-val="{{ false }}">
+<line x1="0" y1="168" x2="172" y2="168" stroke="#3B3F43" stroke-width="2"></line>
+<rect x="250" y="266" width="100" height="24" fill="{{col.pillar}}"></rect>
+<path d="M270 266 L326 266 L334 150 L296 150 Z" fill="{{col.band}}"></path>
+<ellipse cx="300" cy="168" rx="130" ry="13" fill="{{col.band}}"></ellipse>
+<ellipse cx="300" cy="168" rx="130" ry="13" fill="none" stroke="{{col.stripe}}" stroke-width="4"></ellipse>
+<g clip-path="url(#tete-compacte)">
+<rect x="205" y="86" width="190" height="74" fill="{{col.band}}"></rect>
+<rect x="205" y="86" width="190" height="38" fill="{{col.top}}"></rect>
+<rect x="205" y="122" width="190" height="6" fill="{{col.stripe}}"></rect>
+</g>
+<path d="M172 178 C130 178 100 186 40 188" stroke="{{col.trumpet}}" stroke-width="6" fill="none"></path>
+</sc-if>
+<sc-if value="{{isPoulie}}" hint-placeholder-val="{{ false }}">
+<line x1="0" y1="146" x2="135" y2="146" stroke="#3B3F43" stroke-width="2"></line>
+<rect x="215" y="268" width="50" height="22" fill="{{col.pillar}}"></rect>
+<rect x="335" y="268" width="50" height="22" fill="{{col.pillar}}"></rect>
+<path d="M240 140 L360 262 M360 140 L240 262" stroke="{{col.band}}" stroke-width="6" fill="none"></path>
+<rect x="230" y="118" width="20" height="150" fill="{{col.band}}"></rect>
+<rect x="350" y="118" width="20" height="150" fill="{{col.band}}"></rect>
+<rect x="140" y="106" width="320" height="16" fill="{{col.band}}"></rect>
+<path d="M150 66 L450 66 L476 100 L124 100 Z" fill="{{col.top}}"></path>
+<rect x="124" y="100" width="352" height="6" fill="{{col.stripe}}"></rect>
+<ellipse cx="300" cy="146" rx="165" ry="20" fill="none" stroke="#5A6066" stroke-width="10"></ellipse>
+<path d="M140 146 L460 146 M300 126 L300 166" stroke="#6F757A" stroke-width="4" fill="none"></path>
+<ellipse cx="300" cy="146" rx="22" ry="6" fill="#3B3F43"></ellipse>
+<path d="M135 160 C100 164 70 176 30 180" stroke="{{col.trumpet}}" stroke-width="6" fill="none"></path>
+<path d="M40 214 L200 214 M60 214 L60 242 M130 214 L130 242 M200 214 L200 242" stroke="{{col.trumpet}}" stroke-width="4" fill="none"></path>
+</sc-if>
+</svg>
+<p style="margin: 0; font-weight: 600; font-size: 16px">{{modelName}}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A5056">{{summary}}</p>
+<p style="margin: 0; font-size: 14px; color: #4A5056">Teintes indicatives. Les références exactes sont validées sur nuancier avec l'exploitant.</p>
+<p style="margin: 0; font-size: 14px; color: #4A5056">Envie d'aller plus loin ? Motif, fresque ou création sur mesure : <a href="#contact">parlons-en</a>.</p>
+</div>
+</div>
+</div>
+</section>
