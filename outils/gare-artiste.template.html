@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gare d'artiste · maquette privée</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#1B1E21;color:#F4F3EF}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 24px 64px;display:flex;flex-direction:column;gap:28px}
+.tag{display:inline-block;align-self:flex-start;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#1B1E21;background:#F2B400;padding:6px 10px;border-radius:3px}
+h1{margin:0;font-size:36px;line-height:1.15;font-family:'Space Grotesk',Inter,sans-serif}
+.lead{margin:0;font-size:17px;line-height:1.6;color:#C9CCCF;max-width:820px}
+.grid{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.side{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:26px}
+.main{flex:1 1 600px;min-width:0;display:flex;flex-direction:column;gap:14px;position:sticky;top:16px}
+.step{margin:0 0 10px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;color:#E8A0AA}
+.models{display:flex;flex-direction:column;gap:8px}
+.model{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px 14px;border-radius:6px;border:1px solid #3A3F44;background:#24282C;color:#F4F3EF;cursor:pointer;font:inherit}
+.model b{font-size:16px}
+.model span{font-size:13px;color:#A9AEB2;line-height:1.45}
+.bar{height:6px;border-radius:3px;background:#3A3F44;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:#C8102E}
+.model.on{border-color:#E8A0AA;background:#2E2427}
+.motifs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.motif{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:6px;border:1px solid #3A3F44;background:#24282C;color:#F4F3EF;cursor:pointer;font:inherit;text-align:left}
+.motif img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}
+.motif b{font-size:15px}
+.motif span{font-size:12px;color:#A9AEB2}
+.motif.on{border-color:#E8A0AA;background:#2E2427}
+.stage{background:#2A2E32;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
+svg{width:100%;height:auto;display:block;border-radius:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{padding:8px 14px;border-radius:999px;border:1px solid #4A5056;background:transparent;color:#F4F3EF;cursor:pointer;font:inherit;font-size:14px}
+.pill.on{background:#F4F3EF;color:#1B1E21;border-color:#F4F3EF}
+.note{margin:0;font-size:14px;line-height:1.55;color:#A9AEB2}
+.note b{color:#F4F3EF}
+.cap{margin:0;font-size:15px;color:#F4F3EF;font-weight:600}
+.box{border:1px solid #3A3F44;border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.box h2{margin:0;font-size:18px}
+.box ul{margin:0;padding-left:18px;color:#C9CCCF;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tag">Maquette privée · pas en ligne</span>
+<h1>Gare d'artiste : atelier de travail</h1>
+<p class="lead">On travaille l'idée ici avant de la remettre sur le site. Cinq modèles de gares, classés par poids dans les gares à repeindre en priorité, et quatre motifs tirés des œuvres de Croutart, simplifiés en grands aplats cernés de noir pour être peints sur tôle nervurée.</p>
+<div class="grid">
+<div class="side">
+<div>
+<p class="step">1. Modèle de gare</p>
+<div class="models" id="models"></div>
+</div>
+<div>
+<p class="step">2. Motif d'après une œuvre</p>
+<div class="motifs" id="motifs"></div>
+</div>
+</div>
+<div class="main">
+<div class="stage">
+<svg id="art" viewBox="0 0 600 340" role="img" aria-label="Aperçu de la gare d'artiste"></svg>
+<p class="cap" id="cap"></p>
+<div class="row">
+<button class="pill on" id="ribs" type="button" aria-pressed="true">Nervures de la tôle</button>
+<button class="pill" id="reroll" type="button">Autre composition</button>
+</div>
+<p class="note" id="mnote"></p>
+</div>
+<p class="note">Parts calculées sur les 1 960 gares estimées du fichier de prospection France (familles déduites du constructeur et de l'année, à vérifier sur photo). La priorité pondère l'âge comme dans le score : 25 à 39 ans compte triple. Les gares récentes et les téléphériques ne sont pas modélisés ici.</p>
+<div class="box">
+<h2>À valider ensemble</h2>
+<ul>
+<li>Les motifs sont des interprétations simplifiées : à toi de dire ce qui ressemble à ton geste et ce qu'il faut changer.</li>
+<li>Taille minimale des formes et nombre de couleurs par gare (ici 4 à 6 teintes, toutes en RAL).</li>
+<li>Seules les surfaces de tôle sont décorées ; poulies, rails et organes de sécurité gardent leurs couleurs.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<script>
+const THUMBS = __THUMBS__;
+const MODELS = [
+  { name: 'Télésiège fixe à poulie apparente', hint: 'Mât, auvent et poutre ; la poulie reste visible. Petite surface à décorer.', parc: 20, prio: 33,
+    under: '<rect x="150" y="268" width="50" height="22" fill="#CFCFC9"/><rect x="400" y="268" width="50" height="22" fill="#CFCFC9"/><path d="M0 150 L600 150" stroke="#2B2F33" stroke-width="2"/>',
+    paint: '<path d="M140 86 L460 86 L482 108 L118 108 Z"/><rect x="286" y="108" width="28" height="182"/><rect x="160" y="196" width="280" height="16"/><rect x="164" y="212" width="22" height="58"/><rect x="414" y="212" width="22" height="58"/>',
+    over: '<ellipse cx="300" cy="134" rx="160" ry="18" fill="none" stroke="#C8102E" stroke-width="9"/><ellipse cx="300" cy="134" rx="160" ry="18" fill="none" stroke="#16171A" stroke-width="1.5" stroke-opacity=".5"/><path d="M200 108 L200 196 M400 108 L400 196" stroke="#3B3F43" stroke-width="5"/><path d="M290 116 L290 152 L310 152 L310 116" fill="#3B3F43"/><path d="M140 150 C100 150 60 154 0 158" stroke="#3B3F43" stroke-width="5" fill="none"/>',
+    outline: '<path d="M140 86 L460 86 L482 108 L118 108 Z"/><rect x="286" y="108" width="28" height="182"/><rect x="160" y="196" width="280" height="16"/>',
+    box: [118, 86, 482, 290] },
+  { name: 'Télésiège débrayable caréné (capsule)', hint: 'La grande carène arrondie : la plus belle toile, et le cœur de cible.', parc: 29, prio: 22,
+    under: '<rect x="160" y="200" width="50" height="90" fill="#CFCFC9"/><rect x="390" y="200" width="50" height="90" fill="#CFCFC9"/><path d="M0 150 L70 150" stroke="#2B2F33" stroke-width="2"/>',
+    paint: '<rect x="60" y="80" width="480" height="110" rx="46"/><path d="M100 184 L500 184 L480 208 L120 208 Z"/>',
+    over: '<path d="M62 182 C30 182 15 192 0 196" stroke="#3B3F43" stroke-width="7" fill="none"/><path d="M62 160 C32 160 15 168 0 170" stroke="#3B3F43" stroke-width="7" fill="none"/>',
+    outline: '<rect x="60" y="80" width="480" height="110" rx="46"/><path d="M100 184 L500 184 L480 208 L120 208 Z"/>',
+    box: [60, 80, 540, 208] },
+  { name: 'Télésiège fixe compact', hint: 'Tête motrice en bloc sur un mât : petite gare, chantier court.', parc: 20, prio: 17,
+    under: '<rect x="250" y="266" width="100" height="24" fill="#CFCFC9"/><path d="M0 168 L172 168" stroke="#2B2F33" stroke-width="2"/>',
+    paint: '<rect x="205" y="86" width="190" height="74" rx="28"/><path d="M270 266 L326 266 L334 164 L296 164 Z"/>',
+    over: '<ellipse cx="300" cy="170" rx="130" ry="13" fill="none" stroke="#3B3F43" stroke-width="8"/><path d="M172 178 C130 178 100 186 40 188" stroke="#3B3F43" stroke-width="6" fill="none"/>',
+    outline: '<rect x="205" y="86" width="190" height="74" rx="28"/><path d="M270 266 L326 266 L334 164 L296 164 Z"/>',
+    box: [205, 86, 395, 266] },
+  { name: 'Gare de télécabine (bâtiment)', hint: 'Une vraie façade : grande surface plane, idéale pour une fresque.', parc: 15, prio: 12,
+    under: '<path d="M0 230 L70 230" stroke="#2B2F33" stroke-width="2"/>',
+    paint: '<path d="M60 128 L540 128 L540 290 L60 290 Z"/><path d="M40 128 L300 70 L560 128 Z"/>',
+    over: '<rect x="225" y="196" width="150" height="94" fill="#2B2F33"/><rect x="236" y="206" width="40" height="34" rx="6" fill="#8FB3CF"/><rect x="324" y="206" width="40" height="34" rx="6" fill="#8FB3CF"/><rect x="90" y="150" width="110" height="26" fill="#9FC0D8" stroke="#2B2F33" stroke-width="3"/><rect x="400" y="150" width="110" height="26" fill="#9FC0D8" stroke="#2B2F33" stroke-width="3"/><path d="M34 128 L300 66 L566 128" stroke="#3B3F43" stroke-width="6" fill="none"/>',
+    outline: '<path d="M60 128 L540 128 L540 290 L60 290 Z"/>',
+    box: [40, 70, 560, 290] },
+  { name: 'Télésiège débrayable à capot plat', hint: 'Capot anguleux des années 1990 : grandes faces planes.', parc: 4, prio: 9,
+    under: '<rect x="170" y="196" width="46" height="94" fill="#CFCFC9"/><rect x="384" y="196" width="46" height="94" fill="#CFCFC9"/><path d="M0 150 L90 150" stroke="#2B2F33" stroke-width="2"/>',
+    paint: '<path d="M88 100 L150 70 L450 70 L512 100 L504 180 L96 180 Z"/><path d="M110 180 L490 180 L470 200 L130 200 Z"/>',
+    over: '<path d="M150 70 L450 70" stroke="#3B3F43" stroke-width="3"/><path d="M92 178 C50 180 25 188 0 192" stroke="#3B3F43" stroke-width="7" fill="none"/><path d="M92 158 C50 158 25 164 0 166" stroke="#3B3F43" stroke-width="7" fill="none"/>',
+    outline: '<path d="M88 100 L150 70 L450 70 L512 100 L504 180 L96 180 Z"/><path d="M110 180 L490 180 L470 200 L130 200 Z"/>',
+    box: [88, 70, 512, 200] }
+];
+const MOTIFS = [
+  { name: 'Life in Colors', from: 'Toile, Posca, 80 × 60 cm, 2020', thumb: 'w000', note: 'Bulles noires semées de cercles blancs, traversées de rubans de couleur.' },
+  { name: 'Hypnotic connexion', from: 'Toile, 30 × 30 cm', thumb: 'w044', note: 'Spirale blanche sur fond noir, formes fluides fluo cernées de noir.' },
+  { name: 'Classical cellulose', from: 'Toile, 73 × 60 cm, 2020', thumb: 'w048', note: 'Cellules blanches remplies de bulles, sur fond noir : noir et blanc seulement.' },
+  { name: 'Space Beats', from: 'Diptyque', thumb: 'w069', note: 'Pavage bleu, turquoise et vert, qui s’assombrit vers un nœud orange et rouge.' }
+];
+const state = { model: 1, motif: 0, ribs: true, seed: 7 };
+
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const f = (n) => n.toFixed(1);
+function blobPath(r, cx, cy, rad, n = 8, sq = 0.8, irr = [0.6, 1.3]) {
+  const pts = [];
+  for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n + r() * 0.4; const k = rad * (irr[0] + r() * (irr[1] - irr[0])); pts.push([cx + k * Math.cos(a), cy + k * Math.sin(a) * sq]); }
+  let d = '';
+  for (let i = 0; i < n; i++) { const p0 = pts[(i + n - 1) % n], p1 = pts[i], p2 = pts[(i + 1) % n]; const m1 = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2], m2 = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2]; if (!i) d += 'M' + f(m1[0]) + ' ' + f(m1[1]); d += ' Q' + f(p1[0]) + ' ' + f(p1[1]) + ' ' + f(m2[0]) + ' ' + f(m2[1]); }
+  return d + 'Z';
+}
+function ribbon(r, x0, x1, ymin, ymax) {
+  let x = x0, y = ymin + r() * (ymax - ymin), d = 'M' + f(x) + ' ' + f(y);
+  while (x < x1) { const nx = x + 60 + r() * 80, ny = Math.max(ymin, Math.min(ymax, y + (r() - 0.5) * 120)); d += ' C' + f(x + 30) + ' ' + f(y + (r() - 0.5) * 90) + ' ' + f(nx - 30) + ' ' + f(ny + (r() - 0.5) * 90) + ' ' + f(nx) + ' ' + f(ny); x = nx; y = ny; }
+  return d;
+}
+let uid = 0;
+function dotsIn(r, id, d, cx, cy, rad, fill, stroke) {
+  let s = '<clipPath id="' + id + '"><path d="' + d + '"/></clipPath><g clip-path="url(#' + id + ')">';
+  const n = Math.round(rad * rad / 55);
+  for (let i = 0; i < n; i++) { const rr = 2 + r() * (r() < 0.15 ? 11 : 5); s += '<circle cx="' + f(cx + (r() - 0.5) * rad * 2.6) + '" cy="' + f(cy + (r() - 0.5) * rad * 2.2) + '" r="' + f(rr) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="1.6"' : '') + '/>'; }
+  return s + '</g>';
+}
+const GEN = [
+  function life(r) {
+    let s = '<rect x="0" y="0" width="600" height="340" fill="#F6F5F0"/>';
+    for (let i = 0; i < 26; i++) { const cx = r() * 620 - 10, cy = 40 + r() * 280, rad = 30 + r() * 48; const d = blobPath(r, cx, cy, rad, 9, 0.75); s += '<path d="' + d + '" fill="#16171A"/>' + dotsIn(r, 'lc' + (uid++), d, cx, cy, rad, '#F6F5F0'); }
+    for (let i = 0; i < 6; i++) { const cx = r() * 600, cy = 40 + r() * 280, rad = 18 + r() * 26; const d = blobPath(r, cx, cy, rad, 7, 0.8); s += '<path d="' + d + '" fill="#F6F5F0" stroke="#16171A" stroke-width="3"/>' + dotsIn(r, 'lc' + (uid++), d, cx, cy, rad, 'none', '#16171A'); }
+    ['#E8202A', '#FF8A1E', '#FFD21E', '#2BB44A', '#1E7BFF', '#8A3FD1', '#FF4FA3'].forEach((c) => { const d = ribbon(r, -40, 640, 40, 320); s += '<path d="' + d + '" fill="none" stroke="#16171A" stroke-width="11" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="6.5" stroke-linecap="round"/>'; });
+    return s;
+  },
+  function hypno(r) {
+    let s = '<rect x="0" y="0" width="600" height="340" fill="#121315"/>';
+    const cx = 300 + (r() - 0.5) * 80, cy = 180;
+    let d = '', a = 0, rad = 4;
+    while (rad < 460) { const x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a) * 0.62; d += (d ? ' L' : 'M') + f(x) + ' ' + f(y); a += 0.12; rad += 0.27 * (1 + 0.25 * Math.sin(a * 3)); }
+    s += '<path d="' + d + '" fill="none" stroke="#F6F5F0" stroke-width="3"/>';
+    const C = ['#FF6A1A', '#1E7BFF', '#2BD94A', '#FF4FA3', '#FFD21E', '#E8202A', '#22C7E8'];
+    for (let i = 0; i < 18; i++) { const bx = r() * 620 - 10, by = 40 + r() * 280, br = 16 + r() * 30; const c = C[i % C.length]; s += '<path d="' + blobPath(r, bx, by, br, 6, 0.7, [0.45, 1.6]) + '" fill="' + c + '" stroke="#121315" stroke-width="4"/><ellipse cx="' + f(bx - br * 0.25) + '" cy="' + f(by - br * 0.2) + '" rx="' + f(br * 0.22) + '" ry="' + f(br * 0.09) + '" fill="#FFFFFF" fill-opacity=".7"/>'; }
+    for (let i = 0; i < 4; i++) { const d2 = ribbon(r, -40, 640, 60, 300); s += '<path d="' + d2 + '" fill="none" stroke="#121315" stroke-width="10"/><path d="' + d2 + '" fill="none" stroke="' + C[(i * 2 + 1) % C.length] + '" stroke-width="5.5"/>'; }
+    return s;
+  },
+  function cellulose(r) {
+    let s = '<rect x="0" y="0" width="600" height="340" fill="#121315"/>';
+    for (let i = 0; i < 40; i++) s += '<circle cx="' + f(r() * 600) + '" cy="' + f(r() * 340) + '" r="' + f(1 + r() * 2.5) + '" fill="#F6F5F0"/>';
+    for (let i = 0; i < 17; i++) { const cx = r() * 640 - 20, cy = 40 + r() * 280, rad = 48 + r() * 50; const d = blobPath(r, cx, cy, rad, 10, 0.75, [0.55, 1.35]); s += '<path d="' + d + '" fill="#F6F5F0"/>' + dotsIn(r, 'cc' + (uid++), d, cx, cy, rad * 0.9, '#F6F5F0', '#121315'); const inner = blobPath(r, cx + (r() - 0.5) * rad * 0.6, cy + (r() - 0.5) * rad * 0.4, rad * 0.22, 6, 0.8); s += '<path d="' + inner + '" fill="#F6F5F0" stroke="#121315" stroke-width="2.5"/>'; }
+    return s;
+  },
+  function space(r) {
+    let s = '<rect x="0" y="0" width="600" height="340" fill="#F6F5F0"/>';
+    const step = 30, cols = 24, rows = 14, ox = -30, oy = 10, P = [];
+    for (let j = 0; j <= rows; j++) { P.push([]); for (let i = 0; i <= cols; i++) P[j].push([ox + i * step + (r() - 0.5) * 16, oy + j * step + (r() - 0.5) * 16]); }
+    const mid = {};
+    const edge = (a, b, k) => { if (!mid[k]) { const n = 2, pts = []; for (let t = 1; t <= n; t++) { const u = t / (n + 1); pts.push([a[0] + (b[0] - a[0]) * u + (r() - 0.5) * 12, a[1] + (b[1] - a[1]) * u + (r() - 0.5) * 12]); } mid[k] = { a: a, pts: pts }; } const m = mid[k]; return m.a === a ? m.pts : m.pts.slice().reverse(); };
+    const cx = 300, cy = 175, ramp = ['#152C78', '#1E4FB8', '#2F7FD8', '#4FA6E6', '#37B9C8', '#3FBF8F', '#59C35A'];
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i + 1], d = P[j + 1][i];
+      const pts = [a, ...edge(a, b, 'h' + j + '_' + i), b, ...edge(b, c, 'v' + j + '_' + (i + 1)), c, ...edge(c, d, 'h' + (j + 1) + '_' + i), d, ...edge(d, a, 'v' + j + '_' + i)];
+      const mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2; const dist = Math.hypot((mx - cx) / 1.25, my - cy);
+      const k = Math.max(0, Math.min(ramp.length - 1, Math.floor(dist / 42 + (r() - 0.5) * 1.2)));
+      s += '<path d="M' + pts.map((p) => f(p[0]) + ' ' + f(p[1])).join(' L') + 'Z" fill="' + ramp[k] + '" stroke="#F6F5F0" stroke-width="3" stroke-linejoin="round"/>';
+    }
+    const C = ['#FF8A1E', '#E8202A', '#FFD21E', '#D61F69', '#FF6A1A'];
+    for (let i = 0; i < 14; i++) { const a0 = r() * Math.PI * 2, l = 30 + r() * 40; let d = 'M' + f(cx + Math.cos(a0) * l) + ' ' + f(cy + Math.sin(a0) * l * 0.7); for (let k = 0; k < 2; k++) { const a1 = r() * Math.PI * 2, a2 = r() * Math.PI * 2, a3 = r() * Math.PI * 2; d += ' C' + [a1, a2, a3].map((q) => f(cx + Math.cos(q) * (20 + r() * 45)) + ' ' + f(cy + Math.sin(q) * (14 + r() * 32))).join(' '); } const c = C[i % C.length]; s += '<path d="' + d + '" fill="none" stroke="#4A1020" stroke-width="12" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="7" stroke-linecap="round"/>'; }
+    return s;
+  }
+];
+
+const BG = '<rect x="0" y="0" width="600" height="340" fill="#8FB3CF"/><path d="M0 230 L100 150 L200 210 L320 120 L430 200 L520 140 L600 210 L600 340 L0 340 Z" fill="#5E7F69"/><rect x="0" y="290" width="600" height="50" fill="#B8B2A4"/>';
+function ribsSvg(b) { let s = '<g stroke="#000" stroke-opacity=".13" stroke-width="1.5">'; for (let x = b[0] + 6; x < b[2]; x += 9) s += '<line x1="' + x + '" y1="' + b[1] + '" x2="' + x + '" y2="' + b[3] + '"/>'; return s + '</g>'; }
+function fit(b) { const w = b[2] - b[0], h = b[3] - b[1], k = Math.max(w / 600, h / 280); return 'translate(' + f(b[0] + w / 2 - 300 * k) + ' ' + f(b[1] + h / 2 - 180 * k) + ') scale(' + k.toFixed(3) + ')'; }
+function render() {
+  uid = 0;
+  const m = MODELS[state.model], mo = MOTIFS[state.motif];
+  const art = GEN[state.motif](rng(state.seed * 31 + state.motif));
+  const svg = BG + m.under + '<defs><clipPath id="paint">' + m.paint + '</clipPath></defs><g clip-path="url(#paint)"><g transform="' + fit(m.box) + '">' + art + '</g>' + (state.ribs ? ribsSvg(m.box) : '') + '</g>' + '<g fill="none" stroke="#16171A" stroke-width="2.5" stroke-opacity=".8">' + m.outline + '</g>' + m.over;
+  document.getElementById('art').innerHTML = svg;
+  document.getElementById('art').setAttribute('aria-label', 'Aperçu : ' + m.name + ', motif ' + mo.name);
+  document.getElementById('cap').textContent = m.name + ' × ' + mo.name;
+  document.getElementById('mnote').innerHTML = '<b>' + mo.name + '</b> (' + mo.from + ') : ' + mo.note;
+  document.querySelectorAll('.model').forEach((b, i) => { b.classList.toggle('on', i === state.model); b.setAttribute('aria-pressed', i === state.model); });
+  document.querySelectorAll('.motif').forEach((b, i) => { b.classList.toggle('on', i === state.motif); b.setAttribute('aria-pressed', i === state.motif); });
+  const rb = document.getElementById('ribs'); rb.classList.toggle('on', state.ribs); rb.setAttribute('aria-pressed', state.ribs);
+}
+const mb = document.getElementById('models');
+MODELS.forEach((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'model'; b.innerHTML = '<b>' + m.name + '</b><span>' + m.hint + '</span><span>' + m.parc + ' % des gares en France · ' + m.prio + ' % de la priorité de repeinte</span><div class="bar"><i style="width:' + (m.prio * 3) + '%"></i></div>'; b.onclick = () => { state.model = i; render(); }; mb.appendChild(b); });
+const tb = document.getElementById('motifs');
+MOTIFS.forEach((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'motif'; b.innerHTML = '<img alt="Œuvre « ' + m.name + ' » de Croutart" src="data:image/jpeg;base64,' + THUMBS[m.thumb] + '"><b>' + m.name + '</b><span>' + m.from + '</span>'; b.onclick = () => { state.motif = i; render(); }; tb.appendChild(b); });
+document.getElementById('ribs').onclick = () => { state.ribs = !state.ribs; render(); };
+document.getElementById('reroll').onclick = () => { state.seed++; render(); };
+render();
+</script>
+</body>
+</html>
