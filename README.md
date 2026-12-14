@@ -2,21 +2,15 @@
 
 Site vitrine en HTML statique : rénovation et mise en peinture des gares de remontées mécaniques, sur cordes et à l'airless.
 
-🌐 **En ligne :** pas encore. Le site est prêt à être publié, rien n'est en ligne tant que l'hébergement n'est pas branché.
+🌐 **En ligne :** https://croutardo.github.io/Gare-au-mur/
 
 ## Hébergement
 
-Même principe que le site Croutart : seul le dossier `public/` est publié, sans aucune étape de build.
+Le site est publié avec **GitHub Pages**, directement depuis ce dépôt. Seul le dossier `public/` est mis en ligne, sans étape de build : c'est le rôle du fichier `.github/workflows/pages.yml`.
 
-Pour mettre en ligne avec Laravel Forge (*push to deploy*), comme Croutart :
+👉 **Chaque push sur `main` met le site en ligne en une ou deux minutes.** Vérifie ton travail en local avant de pousser. L'avancement est visible dans l'onglet **Actions** du dépôt.
 
-1. Créer un site dans Forge et le relier au dépôt `croutardo/Gare-au-mur`, branche `main`.
-2. Régler le dossier web (*Web Directory*) sur `/public`.
-3. Activer le déploiement automatique (*Quick Deploy*).
-
-Une fois branché, 👉 **chaque push sur `main` met le site en ligne en quelques secondes**. Vérifie ton travail en local avant de pousser.
-
-N'importe quel hébergeur de fichiers statiques convient aussi (Netlify, Cloudflare Pages, GitHub Pages…) : il suffit de lui indiquer le dossier `public/`.
+Réglage à faire une seule fois : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
 
 ## Règles de travail
 
@@ -32,7 +26,7 @@ git pull                          # récupérer la dernière version
 # ... modifier les fichiers dans public/ ...
 git add .
 git commit -m "Décris ton changement"
-git push                          # → déploiement automatique, une fois l'hébergement branché
+git push                          # → mise en ligne automatique (GitHub Pages)
 ```
 
 ## Structure
@@ -42,13 +36,11 @@ public/            ← tout le site publié va ici
   index.html       ← page d'accueil (simulateur de couleurs, gare d'artiste, histoire, méthode, contact)
   devis.html       ← page de demande de devis
   robots.txt
-brouillon/         ← NON publié
-  index-avec-photos.html, images/   ← version avec les photos de chantiers
+  images/          ← photos de chantiers
+brouillon/         ← NON publié : page complète produite depuis la maquette, avant make_site.py
 outils/            ← scripts de génération (non publiés)
 README.md          ← ce fichier (non publié)
 ```
-
-⚠️ Les photos de `brouillon/images/` viennent de chantiers faits en sous-traitance : ne pas les mettre dans `public/` sans l'accord de l'entreprise concernée.
 
 ## Voir le site en local
 
@@ -75,4 +67,4 @@ Pour une petite correction de texte, modifier directement `public/index.html` ou
 
 - Coordonnées : le téléphone, l'e-mail et l'adresse sont **fictifs** pour l'instant.
 - Bloc contact : `[CQP / IRATA]`, `[RC PRO / DÉCENNALE]`, `[NUMÉRO]` (SIRET).
-- Adresse du site (domaine) : à ajouter dans `public/robots.txt` (sitemap) et en balise canonical le jour venu.
+- Nom de domaine : le jour où tu en prends un, le déclarer dans Settings → Pages → Custom domain.

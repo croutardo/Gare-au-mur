@@ -2,7 +2,7 @@
 
 Usage : python3 outils/make_site.py <index_complet.html> <dossier_public> <devis_body.html>
 
-- public/index.html : la page sans la section « Réalisations » (photos non publiables),
+- public/index.html : la page complète, photos de chantiers comprises (copiées dans public/images/),
   boutons « Demander un devis » vers devis.html, formulaire de contact relié à un e-mail.
 - public/devis.html : la page de demande de devis, même en-tête, même style.
 """
@@ -22,13 +22,13 @@ def one(pattern, repl, text, flags=re.S):
     return new
 
 
-# 1. Page d'accueil publique
-s = one(r'<section id="realisations".*?</section>\s*', "", s)
-s = one(r'<a href="#realisations"[^>]*>Réalisations</a>\n', "", s)
+# 1. Page d'accueil publique (photos de chantiers incluses : images/ est copié à côté)
+src_dir = os.path.dirname(os.path.abspath(src))
+if os.path.isdir(os.path.join(src_dir, "images")):
+    import shutil
+    shutil.copytree(os.path.join(src_dir, "images"), os.path.join(out_dir, "images"), dirs_exist_ok=True)
 s = s.replace('<a href="#contact" style="color: #FFFFFF; background: #C8102E;', '<a href="devis.html" style="color: #FFFFFF; background: #C8102E;')
 s = s.replace('<a href="#contact" style="background: #C8102E; color: #FFFFFF; padding: 14px 24px;', '<a href="devis.html" style="background: #C8102E; color: #FFFFFF; padding: 14px 24px;')
-s = s.replace("des photos de chantiers, ", "")
-assert "images/" not in s, "une photo de chantier est restée dans la page publique"
 
 # formulaire de contact de l'accueil : prépare un e-mail
 s = one(r'<form style="flex: 1 1 480px;', '<form id="contact-form" style="flex: 1 1 480px;', s)
